@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+// import Link from "next/link";
 import { useState } from "react";
-import { string } from "zod/v4";
+// import { string } from "zod/v4";
 import ColorScale from "~/components/ColorScale";
 import FeatureMap from "~/components/FeatureMap";
 import { Badge } from "~/components/ui/badge";
@@ -21,9 +21,11 @@ interface LayerData {
   values: number[][];
 }
 
-interface VisualizationData {
-  [layerName: string]: LayerData;
-}
+// interface VisualizationData {
+//   [layerName: string]: LayerData;
+// }
+
+type VisualizationData = Record<string, LayerData>;
 
 interface WaveformData {
   values: number[];
@@ -37,6 +39,7 @@ interface ApiResponse {
   input_spectrogram: LayerData;
   waveform: WaveformData;
 }
+
 
 const ESC50_EMOJI_MAP: Record<string, string> = {
   dog: "🐕",
@@ -92,7 +95,7 @@ const ESC50_EMOJI_MAP: Record<string, string> = {
 };
 
 const getEmojiForClass = (className: string): string => {
-  return ESC50_EMOJI_MAP[className] || "🔈";
+  return ESC50_EMOJI_MAP[className] ?? "🔈";
 };
 
 function splitLayers(visualization: VisualizationData) {
@@ -106,7 +109,10 @@ function splitLayers(visualization: VisualizationData) {
       const [parent] = name.split(".");
       if (parent === undefined) continue;
 
-      if (!internals[parent]) internals[parent] = [];
+      // if (!internals[parent]) internals[parent] = [];
+      // internals[parent].push([name, data]);
+
+      internals[parent] ??= [];
       internals[parent].push([name, data]);
     }
   }
@@ -144,7 +150,7 @@ export default function HomePage() {
         );
 
         const response = await fetch(
-          process.env.NEXT_PUBLIC_API_URL as string,
+          process.env.NEXT_PUBLIC_API_URL! ,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -156,7 +162,9 @@ export default function HomePage() {
           throw new Error(`API error ${response.statusText}`);
         }
 
-        const data: ApiResponse = await response.json();
+        // const data: ApiResponse = await response.json();
+
+        const data = (await response.json()) as ApiResponse;
         setVizData(data);
       } catch (err) {
         setError(
@@ -184,7 +192,8 @@ export default function HomePage() {
             CNN Audio Visualizer
           </h1>
           <p className="text-md mb-8 text-stone-600">
-            Upload a WAV file to see the model's predictions and feauture maps
+            Upload a WAV file to see the model&apos;s predictions and feauture
+            mapsn
           </p>
 
           <div className="flex flex-col items-center">
