@@ -185,15 +185,17 @@ export default function HomePage() {
     : { main: [], internals: {} };
 
   return (
-    <main className="min-h-screen bg-stone-50 p-8">
+    // Responsive Padding
+    <main className="min-h-screen bg-stone-50 p-4 sm:p-8">
       <div className="mx-auto max-w-[100%]">
         <div className="mb-12 text-center">
-          <h1 className="mb-4 text-4xl font-light tracking-tight text-stone-900">
+          {/* Responsive Typography */}
+          <h1 className="mb-4 text-3xl font-light tracking-tight text-stone-900 sm:text-4xl">
             CNN Audio Visualizer
           </h1>
           <p className="text-md mb-8 text-stone-600">
-            Upload a WAV file to see the model&apos;s predictions and feauture
-            mapsn
+            Upload a WAV file to see the model&apos;s predictions and feature
+            maps
           </p>
 
           <div className="flex flex-col items-center">
@@ -263,6 +265,7 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
+            {/* This grid is already responsive, which is great! */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <Card>
                 <CardHeader className="text-stone-900">
@@ -276,7 +279,6 @@ export default function HomePage() {
                     title={`${vizData.input_spectrogram.shape.join(" x ")}`}
                     spectrogram
                   />
-
                   <div className="mt-5 flex justify-end">
                     <ColorScale width={200} height={16} min={-1} max={1} />
                   </div>
@@ -291,7 +293,9 @@ export default function HomePage() {
                 <CardContent>
                   <Waveform
                     data={vizData.waveform.values}
-                    title={`${vizData.waveform.duration.toFixed(2)}s * ${vizData.waveform.sample_rate}Hz`}
+                    title={`${vizData.waveform.duration.toFixed(
+                      2,
+                    )}s * ${vizData.waveform.sample_rate}Hz`}
                   />
                 </CardContent>
               </Card>
@@ -303,7 +307,8 @@ export default function HomePage() {
                 <CardTitle>Convolutional Layer Outputs</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-5 gap-6">
+                {/* Responsive Feature Map Grid */}
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5">
                   {main.map(([mainName, mainData]) => (
                     <div key={mainName} className="space-y-4">
                       <div>
@@ -315,7 +320,6 @@ export default function HomePage() {
                           title={`${mainData.shape.join(" x ")}`}
                         />
                       </div>
-
                       {internals[mainName] && (
                         <div className="h-80 overflow-y-auto rounded border border-stone-200 bg-stone-50 p-2">
                           <div className="space-y-2">
